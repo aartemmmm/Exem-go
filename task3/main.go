@@ -6,15 +6,16 @@ import (
 )
 
 func encryptWord(word string) string {
-	if len(word) <= 1 {
+	runes := []rune(word)
+
+	if len(runes) <= 1 {
 		return word
 	}
 
-	firstChar := string(word[0])
-	rest := word[1:]
+	firstChar := string(runes[0])
 	reversed := ""
-	for i := len(rest) - 1; i >= 0; i-- {
-		reversed += string(rest[i])
+	for i := len(runes) - 1; i >= 1; i-- {
+		reversed += string(runes[i])
 	}
 
 	return firstChar + reversed
@@ -41,6 +42,9 @@ func main() {
 		"Go programming language",
 		"a b c",
 		"Single",
+		"Привет",
+		"Русский язык",
+		"Программирование на Go",
 	}
 
 	for _, phrase := range testPhrases {
@@ -50,5 +54,4 @@ func main() {
 		fmt.Println()
 	}
 
-	fmt.Println("=== Тестирование завершено ===")
 }

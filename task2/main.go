@@ -5,6 +5,7 @@ import (
 	"sort"
 )
 
+// BrainrotMeme описывает структуру Brainrot-мема
 type BrainrotMeme struct {
 	Name       string
 	TrendLevel int
@@ -12,15 +13,19 @@ type BrainrotMeme struct {
 	Views      float64
 }
 
+// FindTopTrending возвращает массив мемов с просмотрами больше minViews,
+// отсортированный по убыванию TrendLevel
 func FindTopTrending(memes []BrainrotMeme, minViews float64) []BrainrotMeme {
 	var result []BrainrotMeme
 
+	// Фильтруем мемы по количеству просмотров
 	for _, meme := range memes {
 		if meme.Views > minViews {
 			result = append(result, meme)
 		}
 	}
-
+	//
+	// Этот код сортирует срез result по убыванию поля TrendLevel — элементы с большим TrendLevel ставятся раньше.
 	sort.Slice(result, func(i, j int) bool {
 		return result[i].TrendLevel > result[j].TrendLevel
 	})
@@ -28,6 +33,7 @@ func FindTopTrending(memes []BrainrotMeme, minViews float64) []BrainrotMeme {
 	return result
 }
 
+// CalculateCategoryImpact возвращает map с суммарными просмотрами по категориям
 func CalculateCategoryImpact(memes []BrainrotMeme) map[string]float64 {
 	impact := make(map[string]float64)
 
@@ -38,6 +44,8 @@ func CalculateCategoryImpact(memes []BrainrotMeme) map[string]float64 {
 	return impact
 }
 
+// FilterByComplexCondition возвращает названия мемов, которые удовлетворяют условию:
+// TrendLevel ≥ 7 ИЛИ (Views > 50 И Category == "Sigma")
 func FilterByComplexCondition(memes []BrainrotMeme) []string {
 	var result []string
 
@@ -51,6 +59,7 @@ func FilterByComplexCondition(memes []BrainrotMeme) []string {
 }
 
 func main() {
+	// Создаём срез из 7 различных Brainrot-мемов
 	memes := []BrainrotMeme{
 		{Name: "Sigma Grindset", TrendLevel: 9, Category: "Sigma", Views: 120.5},
 		{Name: "Skibidi Toilet", TrendLevel: 10, Category: "Skibidi", Views: 85.3},
@@ -63,6 +72,7 @@ func main() {
 
 	fmt.Println("=== Анализ Brainrot-контента ===")
 
+	// 1. FindTopTrending - находим топ-трендовые мемы с просмотрами > 40
 	fmt.Println("1. Топ-трендовые мемы (просмотры > 40 млн, отсортированы по TrendLevel):")
 	topTrending := FindTopTrending(memes, 40.0)
 	for i, meme := range topTrending {
@@ -71,8 +81,10 @@ func main() {
 	}
 	fmt.Println()
 
+	// 2. CalculateCategoryImpact - считаем влияние категорий
 	fmt.Println("2. Влияние категорий (суммарные просмотры):")
 	categoryImpact := CalculateCategoryImpact(memes)
+	// Сортируем категории для красивого вывода
 	var categories []string
 	for cat := range categoryImpact {
 		categories = append(categories, cat)
@@ -83,6 +95,7 @@ func main() {
 	}
 	fmt.Println()
 
+	// 3. FilterByComplexCondition - фильтруем по сложному условию
 	fmt.Println("3. Мемы, удовлетворяющие сложному условию (TrendLevel ≥ 7 ИЛИ Views > 50 и Category == 'Sigma'):")
 	filtered := FilterByComplexCondition(memes)
 	for i, name := range filtered {
